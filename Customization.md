@@ -52,3 +52,13 @@ We can also customize the tabset to have different styles as below:
 ## Tabset
 [//]: <> (-.- tabset tabset-pills)
 ```
+
+### Styles
+
+To customize the styles, the simplest way is to use `<style>` tags in the first cell. Unfortunately, this way we cannot override page header styles because it is located above the code sections. However, sometimes this does not matter.
+
+The most general way apply new custom stlyes is to inherit from our template `index.html.j2` and override its block `notebook_css` (calling super() is still recommended) and adding your own new files this way. The styles applied follow the css rules. You can read about the template inheritance in [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
+
+### Page Header
+
+To change the page's header, we need to inherit from our template `index.html.j2` and override its block `page_header`. Calling the super() is not recommended. Instead, define your own content that will reside inside `<header>` element at the top of the page. You can read about the template inheritance in [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
