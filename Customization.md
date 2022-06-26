@@ -1,3 +1,11 @@
+## Page Header
+
+The page header sits above the standard code cells. By default, the name is given by the name of the file. This is usually not a desired behaviour. To have a custom page title, we need alter the notebook's metadata and add a title property with a desired name. To open the metadata, we can use the tool (Jupyter / JupyterLab), or we can alter the Jupyter's json code directly.
+
+Editting the notebook's metadata is a standard process of working with the Jupyter's document, however in the future we might simplify this even further by specifying it in the text.
+
+In some cases, we want to fully change how the page header looks. To perform this, we need to inherit `index.html.j2` and extend its block `page_header` and adding your own new files this way. More informartion about template inheritance can be found in the [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
+
 ## Markdown with Jinja
 
 Basic Jupyter does not allow us to use markdown with code variables in one cell. For Jupyter, there is an [extension](https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/nbextensions/python-markdown/readme.html) that allows us to use expressoins in markdown cells. However this cannot be afaik use in Jupyter Lab and other IDEs. *pretty-jupyter allows us to solve this problem by using custom jupyter magics.*
@@ -53,12 +61,8 @@ We can also customize the tabset to have different styles as below:
 [//]: <> (-.- tabset tabset-pills)
 ```
 
-### Styles
+## Styling
 
-To customize the styles, the simplest way is to use `<style>` tags in the first cell. Unfortunately, this way we cannot override page header styles because it is located above the code sections. However, sometimes this does not matter.
+To customize the styles, the simplest way is to use `<style>` tags directly in the first Markdown cell. This way we can style almost everything on the jupyter's page. The one exception is the page's header.
 
-The most general way apply new custom stlyes is to inherit from our template `index.html.j2` and override its block `notebook_css` (calling super() is still recommended) and adding your own new files this way. The styles applied follow the css rules. You can read about the template inheritance in [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
-
-### Page Header
-
-To change the page's header, we need to inherit from our template `index.html.j2` and override its block `page_header`. Calling the super() is not recommended. Instead, define your own content that will reside inside `<header>` element at the top of the page. You can read about the template inheritance in [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
+In those rare cases, we can inherit `index.html.j2` and extend its block `notebook_css` and adding your own new files this way. More infomartion about template inheritance can be found in the [nbconvert's official documentation](https://nbconvert.readthedocs.io/en/5.6.0/customizing.html).
