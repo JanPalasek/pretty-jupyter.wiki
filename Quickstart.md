@@ -15,10 +15,10 @@
 After installation, the running of the pretty jupyter is simple. Just invoke the following command:
 
 ```powershell
-jupyter nbconvert --to html --template rmd ${PATH_TO_IPYNB}
+jupyter nbconvert --to html --template pj ${PATH_TO_IPYNB}
 ```
 
-For example try the following from the root of this repository: `jupyter nbconvert --to html --template rmd tests/fixture/basic.ipynb`. This invokes the base command from `nbconvert` package, but instead of applying the default template, it applies rmd template from pretty-jupyter.
+For example try the following from the root of this repository: `jupyter nbconvert --to html --template pj tests/fixture/basic.ipynb`. This invokes the base command from `nbconvert` package, but instead of applying the default template, it applies pj (pretty-jupyter) template.
 
 Some notables parameters, you might want to use:
 
